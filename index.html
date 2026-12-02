@@ -4,31 +4,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robin Ferreira</title>
-<meta name="description" content="Robin Ferreira, artist. New website coming soon.">
+<meta name="description" content="Robin Ferreira is a Cape Town artist working in sculpture, installation, performance, painting, video, sound, drawing and print.">
+<meta property="og:title" content="Robin Ferreira">
+<meta property="og:description" content="Artist working in sculpture, installation, performance, painting, video, sound, drawing and print.">
+<meta property="og:image" content="https://robinferreira.com/img/home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#151515,#ececec);--muted:light-dark(#6a6a6a,#9c9c9c);--line:light-dark(#dcdcdc,#2f2f2f);
-  --font:"p22-underground","P22 Underground",Cabin,"Gill Sans","Gill Sans MT",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font);-webkit-font-smoothing:antialiased}
-.wall{border-right:1px solid var(--line);background:light-dark(#f3f2ef,#1b1b1b)}
-main{display:flex;flex-direction:column;padding:clamp(28px,4vw,56px) clamp(24px,3.5vw,56px)}
-h1{margin:0;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.05}
-.soon{margin:auto 0 0;color:var(--muted)}
-a{color:inherit;text-decoration:underline 1px;text-underline-offset:5px;overflow-wrap:anywhere}
-@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wall{display:none}main{padding:28px 20px}.soon{margin-top:40vh}}
+/* VOICE: quiet and gallery-like; the work speaks, the type stays out of the way.
+   IDEA: a white-walled gallery, each project hung large with a small wall label beside it.
+   PICTURE: Robin's own photographs, large and uncropped in the viewer; one hero image on the home page.
+   COLOUR and TYPE: white wall, ink text, hairline rules; Johnston-style humanist sans (P22 Underground, Cabin as free stand-in).
+   LAYOUT: from the sketches: hero | name + menu; 2x2 recent works; gallery with arrows + label; bio + CV; contact. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--muted:light-dark(#6a6a6a,#9c9c9c);
+  --line:light-dark(#dcdcdc,#2f2f2f);--wash:light-dark(#f3f2ef,#1b1b1b);
+  --font:"p22-underground","P22 Underground",Cabin,"Gill Sans","Gill Sans MT",system-ui,sans-serif;
+  --pad:max(5vw,20px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+.u{text-decoration:underline 1px transparent;text-underline-offset:5px;transition:text-decoration-color .25s}
+.u:hover,.u[aria-current=page]{text-decoration-color:currentColor}
+.muted{color:var(--muted)}
+#app{animation:in .45s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#app{animation:none}.u{transition:none}}
+
+/* Home */
+.home{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);grid-template-rows:auto 1fr auto;
+  grid-template-areas:"hero name" "hero menu" "hero cap";min-height:100svh}
+.hero{grid-area:hero;position:relative;border-right:1px solid var(--line);background:var(--wash);min-height:440px;overflow:hidden;margin:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.name{grid-area:name;margin:0;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.05;letter-spacing:-.005em;
+  padding:clamp(28px,4vw,56px) clamp(24px,3.5vw,56px) 0;text-wrap:balance}
+.menu{grid-area:menu;align-self:end;display:grid;justify-items:start;font-size:19px;
+  padding:0 clamp(24px,3.5vw,56px) clamp(40px,12vh,140px)}
+.menu a{padding:7px 0;line-height:1.3}
+.cap{grid-area:cap;margin:0;padding:0 clamp(24px,3.5vw,56px) clamp(24px,3vw,40px);font-size:14px;color:var(--muted);line-height:1.5}
+.cap a{color:var(--ink)}
+
+/* Inner pages */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;padding:10px var(--pad)}
+.mark{font-size:21px;padding:8px 0}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15.5px}
+.top nav a{padding:10px 0}
+.page{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) var(--pad) 40px}
+.h{display:inline-block;margin:0 0 clamp(28px,4vw,48px);padding:0 22px 8px 0;border-bottom:1.5px solid currentColor;
+  font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.05}
+.foot{max-width:1240px;margin:0 auto;padding:28px var(--pad) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;
+  font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* Recent works */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(20px,6vw,96px)}
+.card a{display:block}
+.frame{aspect-ratio:4/3;background:var(--wash);overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .25s,transform .6s ease}
+.card a:hover img{opacity:.9;transform:scale(1.015)}
+.card p{margin:14px 0 0;font-size:16px}
+
+/* Project gallery */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-8px 0 18px;font-size:15px}
+.bar a{padding:10px 0}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,290px);gap:0 clamp(16px,3vw,44px);align-items:start}
+.stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:0 clamp(2px,.8vw,10px)}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;height:min(74svh,820px);display:grid;place-items:center}
+.slide img{width:100%;height:100%;object-fit:contain}
+.arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.arrow:hover{background:var(--wash)}
+.arrow[hidden]{display:grid;visibility:hidden}
+.arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.label{padding-top:4px}
+.label h2{margin:0 0 6px;font-weight:400;font-size:26px;line-height:1.2}
+.label p{margin:0;line-height:1.65}
+.label .count{margin-top:18px;font-size:14px;font-variant-numeric:tabular-nums}
+.label .links{display:grid;justify-items:start;margin-top:22px;font-size:15px}
+.label .links a{padding:7px 0}
+
+/* Bio */
+.bio .portrait,.bio .rows,.bio .prose{max-width:860px}
+.portrait{aspect-ratio:3/2;background:var(--wash);margin:0 0 clamp(28px,4vw,44px)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.prose p{max-width:66ch;margin:0 0 1em;font-size:17px}
+.bio .h{margin-top:clamp(36px,5vw,56px)}
+.sub{margin:0 0 6px;font-weight:500;font-size:15px;color:var(--muted)}
+.rows{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows .y{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Contact */
+.enq-line{font-size:clamp(19px,2.3vw,26px);line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}
+.enq-line .muted{margin-right:.4em}
+.copy{font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;margin-top:6px}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.show{margin-top:clamp(48px,8vw,96px);max-width:640px}
+.show h3{margin:0 0 12px;font-weight:500;font-size:15px;color:var(--muted)}
+.ex{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.ex strong{display:block;font-weight:400;font-size:24px;line-height:1.3;margin-bottom:4px}
+.ex p{margin:0}
+.ig{display:flex;align-items:center;gap:14px;margin-top:clamp(48px,9vw,110px);font-size:17px}
+.ig a{padding:10px 0}
+
+@media(max-width:900px){
+  .viewer{grid-template-columns:minmax(0,1fr)}
+  .stage{grid-template-columns:40px minmax(0,1fr) 40px}
+  .arrow{width:40px;height:44px}
+  .slide{height:auto}
+  .slide img{height:auto;max-height:66svh}
+  .label{padding:20px 40px 0}
+}
+@media(max-width:760px){
+  .home{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "hero" "menu" "cap";min-height:0}
+  .hero{aspect-ratio:4/5;max-height:72svh;min-height:0;border:0}
+  .name{padding:26px 20px 20px}
+  .menu{padding:22px 20px 6px;font-size:20px}
+  .cap{padding:8px 20px 30px}
+  .top{padding:6px 20px}
+  .top nav{gap:0 18px;font-size:15px}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .label{padding:18px 4px 0}
+  .rows li{grid-template-columns:5.2em minmax(0,1fr);gap:12px}
+}
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"></div>
-<main>
-  <h1>Robin Ferreira</h1>
-  <div class="soon">
-    <p>New website coming soon.</p>
-    <p>Enquiries: <a href="mailto:robinferreira.studio@gmail.com">robinferreira.studio@gmail.com</a></p>
-  </div>
-</main>
+<main id="app" aria-live="polite"><noscript><p style="padding:24px">Robin Ferreira, artist. Please enable JavaScript to view the portfolio, or write to robinferreira.studio@gmail.com.</p></noscript></main>
+<script>
+{
+/* ------------------------------------------------------------------
+   EDIT HERE: everything on the site comes from this one object.
+   Images live in img/. Each project's photos are in img/<id>/:
+   NN.jpg (large, for the gallery) and NN-s.jpg (small, for the grid).
+   A project with no images yet shows a plain placeholder.
+------------------------------------------------------------------- */
+const SITE = {
+  name: "Robin Ferreira",
+  email: "robinferreira.studio@gmail.com",
+  instagram: "sollollor",
+  hero: { src: "", alt: "Work by Robin Ferreira" },     // front page photo, e.g. "img/home.jpg"
+  portrait: "",                                         // bio photo, e.g. "img/robin.jpg"
+  works: [
+    { id: "wear-and-tear", title: "Wear & Tear", year: 2026,
+      medium: "Pine roof beams and ongoing performative action", size: "Dimensions variable",
+      images: [], tone: "#d9cfc2" },
+    { id: "please-let-me-do-more", title: "Please Let me Do More", year: 2025,
+      medium: "Glass, plaster, silica, vermiculite, Arnica Ice, TransAct plaster, meranti wood, mild steel, bovine leather", size: "",
+      images: [], tone: "#c0c8c3" },
+    { id: "tough-cookie", title: "Tough Cookie", year: 2025,
+      medium: "Bronze, glass and plastic", size: "",
+      images: [], tone: "#d0b8a8" },
+    { id: "return", title: "Return", year: 2025,
+      medium: "Polystyrene and meranti wood", size: "",
+      images: [], tone: "#adb6c0" }
+  ],
+  bio: [
+    "Robin Ferreira (born in Cape Town, South Africa, in 1999) is an artist working in sculpture, installation, performance, painting, video, sound, drawing and print.",
+    "She often learns how to work with a material that a project’s concept calls for itself to be communicated through, relating to the delusion of functioning separate bodies or parts and the interhuman relations that can be represented by overlapping content.",
+    "She worked and travelled as an artist between 2018 and 2022, exhibiting in group shows such as ‘Tokyo Independent 2019’, ‘Together’ at the Association of Visual Art Gallery in Cape Town, South Africa in 2022 and ‘ANTI WAR #SUM_MER 2022’ in Akita, Japan.",
+    "She began studying in 2023 and is currently a fourth-year Fine Art student in the Michaelis School of Fine Art at UCT in Cape Town, South Africa. She majored in sculpture and painting before venturing into performative sculpture in her final year. She has won class medals for all studio work in first year and the class medal for a theory form of practice known as Foundation in the same year, and has received several scholarships in the four years of studying."
+  ],
+  education: [
+    { y: "2023–2026", t: "Fine Art, Michaelis School of Fine Art, University of Cape Town. Majored in sculpture and painting" }
+  ],
+  awards: [
+    { y: "2023", t: "Class medals for all studio work, first year, Michaelis School of Fine Art" },
+    { y: "2023", t: "Class medal for Foundation, first year, Michaelis School of Fine Art" },
+    { y: "2023–2026", t: "Several scholarships" }
+  ],
+  exhibitions: [
+    { y: "2026", t: "Michaelis Graduate Show, Michaelis School of Fine Art, Cape Town (Wear & Tear)" },
+    { y: "2022", t: "ANTI WAR #SUM_MER 2022, Akita, Japan (group)" },
+    { y: "2022", t: "Together, Association of Visual Art Gallery, Cape Town (group)" },
+    { y: "2019", t: "Tokyo Independent 2019 (group)" }
+  ],
+  showing: {
+    work: "wear-and-tear", until: "2026-12-12",
+    title: "Wear & Tear", detail: "with ongoing performances",
+    event: "Michaelis Graduate Show, Michaelis School of Fine Art",
+    dates: "4–12 December 2026",
+    place: ["Hiddingh Hall, 1st floor", "31–37 Orange Street, Gardens, Cape Town"],
+    note: "Wheelchair access available"
+  }
+};
+
+const app = document.getElementById('app');
+const W = SITE.works, S = SITE.showing;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live = (() => { const d = new Date(); const t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return t <= S.until; })();
+
+const ph = (w, h, tone, label) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">` +
+  `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/>` +
+  `<stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs>` +
+  `<rect width="100%" height="100%" fill="${tone}"/><rect width="100%" height="100%" fill="url(#g)"/>` +
+  (label ? `<text x="${w * .06}" y="${h - w * .06}" font-family="Gill Sans, Cabin, sans-serif" font-size="${Math.round(Math.max(w, h) * .03)}" fill="#000" fill-opacity=".42">${esc(label)}</text>` : '') +
+  `</svg>`);
+/* images: [{ f: "01", w: 2000, h: 1333, pos: "50% 50%" }] */
+const big = (w, im) => `img/${w.id}/${im.f}.jpg`;
+const small = (w, im) => `img/${w.id}/${im.f}-s.jpg`;
+const cover = w => w.images[w.cover || 0];
+const coverSrc = w => cover(w) ? small(w, cover(w)) : ph(1200, 900, w.tone, 'Image to come');
+const slides = w => w.images.length ? w.images : [{ ph: true, w: 1200, h: 900 }];
+const mail = s => 'mailto:' + SITE.email + (s ? '?subject=' + encodeURIComponent(s) : '');
+const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 4l8 8-8 8' : 'M15 4l-8 8 8 8'}"/></svg>`;
+const missing = !SITE.hero.src || !SITE.portrait || W.some(w => !w.images.length);
+
+const NAV = [['works', 'recent works'], ['bio', 'bio'], ['contact', 'contact + exhibitions']];
+const navLinks = active => NAV.map(([h, t]) => `<a class="u" href="#${h}"${active === h ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+const top = active => `<header class="top"><a class="mark" href="#">${esc(SITE.name)}</a><nav aria-label="Main">${navLinks(active)}</nav></header>`;
+const foot = () => `<footer class="foot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>${missing ? '<span>Some images still to come</span>' : `<a class="u" href="${mail()}">${esc(SITE.email)}</a>`}</footer>`;
+
+const views = {
+  home() {
+    const cap = live
+      ? `Now showing: <a class="u" href="#contact">${esc(S.title)}</a>, ${esc(S.event.split(',')[0])}, ${esc(S.dates)}`
+      : `<a class="u" href="#works">${esc(W[0].title)}, ${W[0].year}</a>`;
+    return `<section class="home">
+      <figure class="hero"><img src="${SITE.hero.src || ph(1600, 1100, W[0].tone, '')}" alt="${esc(SITE.hero.alt)}" fetchpriority="high"></figure>
+      <h1 class="name">${esc(SITE.name)}</h1>
+      <nav class="menu" aria-label="Main">${navLinks()}</nav>
+      <p class="cap">${cap}</p>
+    </section>`;
+  },
+  works() {
+    return top('works') + `<section class="page"><h2 class="h">Recent works</h2><div class="grid">` +
+      W.map(w => `<article class="card"><a href="#${w.id}">
+        <div class="frame"><img src="${coverSrc(w)}" alt="${esc(w.title)}, ${w.year}" loading="lazy" style="object-position:${esc(cover(w)?.pos || '50% 50%')}"></div>
+        <p>${esc(w.title)}, ${w.year}</p></a></article>`).join('') + `</div></section>` + foot();
+  },
+  work(k) {
+    const w = W[k], im = slides(w), n = im.length, nx = W[(k + 1) % W.length];
+    return top('works') + `<section class="page">
+      <div class="bar"><a class="u" href="#works">← recent works</a></div>
+      <div class="viewer">
+        <div class="stage">
+          <button class="arrow" data-step="-1" aria-label="Previous image"${n < 2 ? ' hidden' : ''}>${chev(0)}</button>
+          <div class="rail" id="rail" tabindex="0" aria-label="${esc(w.title)} images">` +
+          im.map((x, i) => `<figure class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+            <img src="${x.ph ? ph(1200, 900, w.tone, 'Images to come') : big(w, x)}" width="${x.w}" height="${x.h}"
+              alt="${esc(w.title)}, ${w.year}${n > 1 ? `, view ${i + 1} of ${n}` : ''}" ${i ? 'loading="lazy"' : ''}></figure>`).join('') +
+          `</div>
+          <button class="arrow" data-step="1" aria-label="Next image"${n < 2 ? ' hidden' : ''}>${chev(1)}</button>
+        </div>
+        <aside class="label">
+          <h2>${esc(w.title)}</h2><p>${w.year}</p><p>${esc(w.medium)}</p>${w.size ? `<p>${esc(w.size)}</p>` : ''}
+          ${n > 1 ? `<p class="count muted" id="count">1 / ${n}</p>` : ''}
+          <div class="links">
+            ${live && S.work === w.id ? `<a class="u" href="#contact">Now showing: ${esc(S.dates)}</a>` : ''}
+            <a class="u muted" href="${mail('Enquiry: ' + w.title)}">Enquire about this work</a>
+            <a class="u" href="#${nx.id}">Next: ${esc(nx.title)} →</a>
+          </div>
+        </aside>
+      </div></section>` + foot();
+  },
+  bio() {
+    const rows = a => `<ul class="rows">${a.map(r => `<li><span class="y">${esc(r.y)}</span><span>${esc(r.t)}</span></li>`).join('')}</ul>`;
+    return top('bio') + `<section class="page bio"><h2 class="h">Bio</h2>
+      <figure class="portrait" style="margin-inline:0"><img src="${SITE.portrait || ph(1500, 1000, '#d6d1ca', 'Portrait to come')}" alt="${esc(SITE.name)}"></figure>
+      <div class="prose">${SITE.bio.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <h2 class="h">CV</h2>
+      <h3 class="sub">Education</h3>${rows(SITE.education)}
+      <h3 class="sub">Awards</h3>${rows(SITE.awards)}
+      <h3 class="sub">Exhibitions</h3>${rows(SITE.exhibitions)}
+    </section>` + foot();
+  },
+  contact() {
+    const ig = SITE.instagram
+      ? `<a class="u" href="https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/">@${esc(SITE.instagram)}</a>`
+      : `<span class="muted">handle to come</span>`;
+    return top('contact') + `<section class="page"><h2 class="h">Contact</h2>
+      <p class="enq-line"><span class="muted">Enquire about work:</span><a class="u" href="${mail('Enquiry')}">${esc(SITE.email)}</a></p>
+      <button class="copy" data-copy="${esc(SITE.email)}">Copy email address</button>
+      <section class="show"><h3>${live ? 'Now showing' : 'Recent exhibition'}</h3>
+        <div class="ex"><strong><a class="u" href="#${esc(S.work)}">${esc(S.title)}</a></strong>
+          <p>${esc(S.detail.charAt(0).toUpperCase() + S.detail.slice(1))}</p>
+          <p>${esc(S.event)}</p><p>${esc(S.dates)}</p>
+          ${S.place.map(l => `<p class="muted">${esc(l)}</p>`).join('')}
+          <p class="muted">${esc(S.note)}</p></div>
+        <p class="muted" style="font-size:15px">Past exhibitions are listed in the <a class="u" style="color:var(--ink)" href="#bio">CV</a>.</p>
+      </section>
+      <p class="ig"><span>Instagram</span>${ig}</p>
+    </section>` + foot();
+  }
+};
+
+let view = '', proj = -1, idx = 0, rail = null, t = 0;
+const ro = new ResizeObserver(() => { if (rail) rail.scrollLeft = idx * rail.clientWidth; });
+
+function goTo(i, smooth) {
+  if (!rail) return;
+  const n = rail.children.length;
+  idx = (i + n) % n;
+  rail.scrollTo({ left: idx * rail.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  sync(true);
+}
+function sync(skipRead) {
+  if (!rail) return;
+  if (!skipRead) idx = Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
+  const c = document.getElementById('count');
+  if (c) c.textContent = `${idx + 1} / ${rail.children.length}`;
+}
+
+function render(v, k) {
+  ro.disconnect(); rail = null; view = v; proj = k ?? -1; idx = 0;
+  app.innerHTML = views[v](k);
+  app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
+  window.scrollTo(0, 0);
+  const names = { works: 'Recent works', bio: 'Bio', contact: 'Contact' };
+  document.title = v === 'home' ? SITE.name : `${v === 'work' ? W[k].title : names[v]} · ${SITE.name}`;
+  if (v === 'work') {
+    rail = document.getElementById('rail');
+    rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => sync(false), 90); }, { passive: true });
+    ro.observe(rail);
+  }
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const k = W.findIndex(w => w.id === h);
+  if (k > -1) return render('work', k);
+  render(views[h] && h !== 'work' ? h : 'home');
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-step]');
+  if (g) { goTo(idx + +g.dataset.step, true); return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const done = ok => { c.textContent = ok ? 'Copied' : 'Press and hold the address to copy'; setTimeout(() => c.textContent = 'Copy email address', 2200); };
+    try { navigator.clipboard.writeText(c.dataset.copy).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'work' || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1, true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1, true); }
+  else if (e.key === 'Escape') location.hash = 'works';
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
 </body>
 </html>

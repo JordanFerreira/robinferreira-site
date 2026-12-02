@@ -1,32 +1,29 @@
 # robinferreira.com
 
-Static site for Robin Ferreira, hosted on GitHub Pages at https://robinferreira.com.
-
-## Layout
-
-| Path | What it is |
-| --- | --- |
-| `index.html` | Holding page ("coming soon") shown at robinferreira.com until launch |
-| `preview/index.html` | The full site, viewable at robinferreira.com/preview/ (hidden from search engines) |
-| `preview/img/` | Artwork, hero and portrait images |
-| `CNAME` | Tells GitHub Pages to serve this repo at robinferreira.com. Don't delete it. |
+Portfolio site for Robin Ferreira, hosted on GitHub Pages at https://robinferreira.com.
+One static page (`index.html`) with hash routing: `#works`, `#bio`, `#contact`, and one route per project (`#wear-and-tear`, …).
 
 ## Editing content
 
-All content lives in the `SITE` object at the top of the `<script>` in `preview/index.html`:
-name, email, Instagram handle, the hero image, the portrait, the works (title, year, medium, size, `src`),
-bio paragraphs, education, exhibitions and the current show.
+Everything on the site comes from the `SITE` object at the top of the `<script>` in `index.html`:
+name, email, Instagram handle, hero image, portrait, the projects (title, year, medium, dimensions, images),
+bio paragraphs, education, awards, exhibitions, and the current show (`showing`, which hides itself after `until`).
 
-For each artwork, set `src` to the image path, e.g. `"img/untitled-1.jpg"`. If `src` is empty, the site shows a
-placeholder in the proportions given by `ph: [width, height, colour]`. Once the real content is in, set `sample: false`.
+### Images
 
-Images: export JPGs around 2000px on the long side, under ~500 KB each.
+```
+img/home.jpg                 front page photo
+img/robin.jpg                bio portrait
+img/<project-id>/01.jpg      gallery image (about 2000px on the long side)
+img/<project-id>/01-s.jpg    small version used on the Recent works grid
+```
 
-## Launching
+Each project lists its images in order, e.g. `images: [{ f: "01", w: 2000, h: 1333 }]`.
+The first image is the grid cover unless `cover` is set; `pos` sets the crop focus on the grid (CSS object-position).
 
-1. Move `preview/index.html` and `preview/img/` to the repo root, replacing the holding page.
-2. Remove the `<meta name="robots" content="noindex">` line.
-3. Commit and push. GitHub Pages redeploys in about a minute.
+## Publishing
+
+Push to `main`. GitHub Pages redeploys in about a minute.
 
 ## DNS (Domains.co.za)
 
@@ -36,9 +33,11 @@ Images: export JPGs around 2000px on the long side, under ~500 KB each.
 | A | @ | 185.199.109.153 |
 | A | @ | 185.199.110.153 |
 | A | @ | 185.199.111.153 |
-| CNAME | www | `<github-username>.github.io` |
+| CNAME | www | jordanferreira.github.io |
+
+`CNAME` in this repo tells GitHub Pages to serve it at robinferreira.com. Don't delete it.
 
 ## Fonts
 
 The design calls for P22 Underground, a paid font (Adobe Fonts / P22). The site uses Cabin from Google Fonts
-as a free stand-in. If P22 Underground is loaded (e.g. via an Adobe Fonts web project), the CSS picks it up first.
+as a free stand-in; if P22 Underground is loaded (e.g. via an Adobe Fonts web project), the CSS picks it up first.
