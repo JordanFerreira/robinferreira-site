@@ -79,7 +79,8 @@ img{display:block;max-width:100%}
 .rail{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .3s ease}
 .rail::-webkit-scrollbar{display:none}
 /* each photo shows whole, at the full width of the gallery; a tall photo makes the page scroll, never the gallery itself */
-.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding-inline:1px} /* 1px gutter hides sub-pixel slivers of the neighbouring photo */
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding-inline:1px} 
+.rail.settled .slide:not(.on){visibility:hidden} /* no slivers of the neighbouring photos once the gallery is still */
 .slide img{width:100%;height:auto}
 .arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s;position:sticky;top:calc(50svh - 24px)}
 .arrow:hover{background:var(--wash)}
@@ -317,21 +318,40 @@ const views = {
 };
 
 let view = '', proj = -1, idx = 0, rail = null, t = 0;
-const ro = new ResizeObserver(() => { if (rail) { rail.scrollLeft = idx * rail.clientWidth; fit(); } });
+/* Work out positions from where the photos really are, not from idx × width: at some zoom levels widths are
+   fractional, and multiplying them drifts by a pixel or two (a sliver of the previous photo, the wrong height). */
+const slideLeft = i => rail.scrollLeft + rail.children[i].getBoundingClientRect().left - rail.getBoundingClientRect().left;
+function nearest() {
+  const L = rail.getBoundingClientRect().left; let best = 0, d = Infinity;
+  [...rail.children].forEach((s, i) => { const x = Math.abs(s.getBoundingClientRect().left - L); if (x < d) { d = x; best = i; } });
+  return best;
+}
+/* once the gallery stops moving: snap exactly onto the photo showing, hide its neighbours, size the gallery to it */
+function settle() {
+  if (!rail) return;
+  idx = nearest();
+  const want = slideLeft(idx);
+  if (Math.abs(rail.scrollLeft - want) >= 0.5) rail.scrollLeft = want;
+  [...rail.children].forEach((s, i) => s.classList.toggle('on', i === idx));
+  rail.classList.add('settled');
+  sync();
+}
+const ro = new ResizeObserver(() => { if (!rail) return; rail.scrollLeft = slideLeft(idx); fit(); });
 
 function goTo(i, smooth) {
   if (!rail) return;
   const n = rail.children.length;
   idx = (i + n) % n;
-  rail.scrollTo({ left: idx * rail.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  sync(true);
+  rail.classList.remove('settled');
+  rail.scrollTo({ left: slideLeft(idx), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  sync();
+  clearTimeout(t); t = setTimeout(settle, 700);
   /* if the reader had scrolled down a tall photo, bring the top of the next one into view */
   const st = document.querySelector('.stage'), y = st ? st.getBoundingClientRect().top : 0;
   if (y < 0) window.scrollBy({ top: y - 90, behavior: reduce ? 'auto' : 'smooth' });
 }
-function sync(skipRead) {
+function sync() {
   if (!rail) return;
-  if (!skipRead) idx = Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
   const c = document.getElementById('count');
   if (c) c.textContent = `${idx + 1} / ${rail.children.length}`;
   fit();
@@ -348,9 +368,11 @@ function render(v, k) {
   document.title = v === 'home' ? SITE.name : `${v === 'work' ? W[k].title : names[v]} · ${SITE.name}`;
   if (v === 'work') {
     rail = document.getElementById('rail');
-    rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => sync(false), 90); }, { passive: true });
+    rail.addEventListener('scroll', () => { rail.classList.remove('settled'); clearTimeout(t); t = setTimeout(settle, 120); }, { passive: true });
+    rail.addEventListener('scrollend', () => { clearTimeout(t); settle(); });
+    rail.addEventListener('load', fit, true);
     ro.observe(rail);
-    requestAnimationFrame(fit);
+    requestAnimationFrame(settle);
   }
 }
 
