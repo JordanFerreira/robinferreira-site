@@ -114,6 +114,10 @@ img{display:block;max-width:100%}
 .ex{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
 .ex strong{display:block;font-weight:400;font-size:24px;line-height:1.3;margin-bottom:4px}
 .ex p{margin:0}
+.map{margin:22px 0 6px;max-width:640px}
+.map img{width:100%;height:auto;border:1px solid var(--line)}
+.map figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.map figcaption a{color:var(--ink)}
 .ig{display:flex;align-items:center;gap:14px;margin-top:clamp(48px,9vw,110px);font-size:17px}
 .ig a{padding:10px 0}
 
@@ -203,7 +207,9 @@ const SITE = {
     event: "Michaelis Graduate Show, Michaelis School of Fine Art",
     dates: "4–12 December 2026",
     place: ["Hiddingh Hall, 1st floor", "31–37 Orange Street, Gardens, Cape Town"],
-    note: "Wheelchair access available"
+    note: "Wheelchair access available",
+    map: { src: "img/map-hiddingh.jpg", w: 640, h: 480, alt: "Map of the Hiddingh Campus, with Hiddingh Hall in the centre, off Orange Street" },
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hiddingh+Hall%2C+31-37+Orange+Street%2C+Gardens%2C+Cape+Town"
   }
 };
 
@@ -303,6 +309,8 @@ const views = {
           <p>${esc(S.event)}</p><p>${esc(S.dates)}</p>
           ${S.place.map(l => `<p class="muted">${esc(l)}</p>`).join('')}
           <p class="muted">${esc(S.note)}</p></div>
+        ${live && S.map ? `<figure class="map"><img src="${esc(S.map.src)}" width="${S.map.w}" height="${S.map.h}" alt="${esc(S.map.alt)}" loading="lazy">
+          <figcaption>Hiddingh Campus. <a class="u" href="${esc(S.mapsUrl)}">Open in Google Maps →</a></figcaption></figure>` : ''}
         <p class="muted" style="font-size:15px">Past exhibitions are listed in the <a class="u" style="color:var(--ink)" href="#bio">CV</a>.</p>
       </section>
       <p class="ig"><span>Instagram</span>${ig}</p>
