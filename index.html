@@ -75,17 +75,17 @@ img{display:block;max-width:100%}
 .bar a{padding:10px 0}
 .page.wide{max-width:1520px;padding-top:clamp(16px,2vw,28px);padding-bottom:24px}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:0 clamp(16px,3vw,44px);align-items:start}
-.stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:0 clamp(2px,.8vw,10px)}
-.rail{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .3s ease}
+.stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:start;gap:0 clamp(2px,.8vw,10px)}
+.rail{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .3s ease}
 .rail::-webkit-scrollbar{display:none}
-/* desktop: the gallery fills the screen below the header, so the page never scrolls to empty space */
-.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;height:clamp(320px,calc(100svh - 190px),900px);display:grid;place-items:start center}
-.slide img{width:100%;height:100%;object-fit:contain;object-position:50% 0}
-.arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+/* each photo shows whole, at the full width of the gallery; a tall photo makes the page scroll, never the gallery itself */
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding-inline:1px} /* 1px gutter hides sub-pixel slivers of the neighbouring photo */
+.slide img{width:100%;height:auto}
+.arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s;position:sticky;top:calc(50svh - 24px)}
 .arrow:hover{background:var(--wash)}
 .arrow[hidden]{display:grid;visibility:hidden}
 .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
-.label{padding-top:0}
+.label{padding-top:0;position:sticky;top:96px}
 .label .about{margin-top:14px;max-width:60ch;color:var(--ink)}
 .label h2{margin:0 0 6px;font-weight:400;font-size:26px;line-height:1.2}
 .label p{margin:0;line-height:1.65}
@@ -125,9 +125,7 @@ img{display:block;max-width:100%}
   .viewer{grid-template-columns:minmax(0,1fr)}
   .stage{grid-template-columns:40px minmax(0,1fr) 40px}
   .arrow{width:40px;height:44px}
-  .slide{height:auto;place-items:start center}
-  .slide img{height:auto;max-height:66svh}
-  .label{padding:20px 40px 0}
+  .label{padding:20px 40px 0;position:static}
 }
 @media(max-width:760px){
   .home{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "hero" "menu" "cap";min-height:0}
@@ -327,6 +325,9 @@ function goTo(i, smooth) {
   idx = (i + n) % n;
   rail.scrollTo({ left: idx * rail.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
   sync(true);
+  /* if the reader had scrolled down a tall photo, bring the top of the next one into view */
+  const st = document.querySelector('.stage'), y = st ? st.getBoundingClientRect().top : 0;
+  if (y < 0) window.scrollBy({ top: y - 90, behavior: reduce ? 'auto' : 'smooth' });
 }
 function sync(skipRead) {
   if (!rail) return;
@@ -335,9 +336,8 @@ function sync(skipRead) {
   if (c) c.textContent = `${idx + 1} / ${rail.children.length}`;
   fit();
 }
-/* on narrow screens the gallery takes the height of the image showing, so the label sits right under it */
-const narrow = matchMedia('(max-width: 900px)');
-function fit() { if (!rail) return; const s = rail.children[idx]; rail.style.height = narrow.matches && s ? s.offsetHeight + 'px' : ''; }
+/* the gallery takes the height of the photo showing, so the page (not the gallery) scrolls through a tall photo */
+function fit() { if (!rail) return; const s = rail.children[idx]; rail.style.height = s ? s.offsetHeight + 'px' : ''; }
 
 function render(v, k) {
   ro.disconnect(); rail = null; view = v; proj = k ?? -1; idx = 0;
